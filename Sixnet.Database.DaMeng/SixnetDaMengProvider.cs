@@ -174,7 +174,7 @@ namespace Sixnet.Database.DaMeng
             {
                 var dataTable = command.DataTable.Clone();
                 dataTable.ImportRow(command.DataTable.Rows[0]);
-                SixnetDirectThrower.ThrowArgNullIf(dataTable == null, nameof(SixnetBulkInsertDatabaseCommand.DataTable));
+                SixnetThrower.ThrowArgNullIf(dataTable == null, nameof(SixnetBulkInsertDatabaseCommand.DataTable));
 
                 var dmBulkInsertOptions = command.BulkInsertionOptions as SixnetDaMengBulkInsertionOptions;
                 dmBulkInsertOptions ??= new SixnetDaMengBulkInsertionOptions();
